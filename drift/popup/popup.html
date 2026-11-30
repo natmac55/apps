@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Drift</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <h1>Drift</h1>
+          <p class="tagline">YouTube feed cleanup · Sift family</p>
+        </div>
+      </div>
+      <label class="switch master" title="Master enable">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+        <span class="switch-label">On</span>
+      </label>
+    </header>
+
+    <section class="stats" id="stats" aria-live="polite">
+      <p class="stats-loading" id="stats-loading">Checking this tab…</p>
+      <p class="stats-value hidden" id="stats-value">
+        <strong id="hidden-count">0</strong> of <strong id="total-count">0</strong> cards hidden
+      </p>
+      <p class="stats-empty hidden" id="stats-empty">
+        Open a YouTube tab to see live hide counts.
+      </p>
+      <p class="stats-error hidden" id="stats-error">
+        Couldn’t reach this page. Refresh YouTube and try again.
+      </p>
+    </section>
+
+    <section class="toggles" aria-label="Hide categories">
+      <label class="row">
+        <span>Shorts shelves &amp; cards</span>
+        <input type="checkbox" id="hideShorts" />
+      </label>
+      <label class="row">
+        <span>Promoted / sponsored</span>
+        <input type="checkbox" id="hidePromoted" />
+      </label>
+      <label class="row">
+        <span>Clutter shelves</span>
+        <input type="checkbox" id="hideClutterShelves" />
+      </label>
+      <p class="hint">Breaking news, Mixed for you, People also watched, Playables, and similar rows.</p>
+      <label class="row">
+        <span>Hide Playables</span>
+        <input type="checkbox" id="hidePlayables" />
+      </label>
+      <p class="hint">
+        Hide “YouTube Playables” / “Instant games, no downloads” shelves on any page.
+      </p>
+      <label class="row">
+        <span>Stronger Home cleanup</span>
+        <input type="checkbox" id="hideStrongHomeCleanup" />
+      </label>
+      <p class="hint">
+        Home only — also hide Because you watched, Recommended, Explore, news,
+        shopping, and similar discovery shelves.
+      </p>
+      <label class="row">
+        <span>Subscriptions: hide non‑subs</span>
+        <input type="checkbox" id="hideNonSubs" />
+      </label>
+      <p class="hint">
+        On Subscriptions only — hide cards with a clear Subscribe button or
+        Recommended / For you markers. Skips uncertain cards.
+      </p>
+      <label class="row">
+        <span>Home: hide channels I’m not subscribed to</span>
+        <input type="checkbox" id="hideHomeNonSubs" />
+      </label>
+      <p class="hint">
+        Home only — hide rich cards whose channel is not in your scraped
+        Subscriptions allowlist, plus cards with a clear Subscribe button.
+        Independent of the Subscriptions toggle.
+      </p>
+      <div class="allowlist" id="allowlist-panel">
+        <p class="allowlist-count">
+          Allowlist: <strong id="allowlist-count">0</strong> channels
+          <span class="allowlist-updated" id="allowlist-updated"></span>
+        </p>
+        <p class="hint allowlist-hint" id="allowlist-hint">
+          Open All subscriptions (/feed/channels), scroll your real list, then
+          Refresh. Drift only reads channel rows there — not the left sidebar.
+        </p>
+        <button type="button" class="btn" id="refresh-allowlist" disabled>
+          Refresh from this tab
+        </button>
+        <p class="hint hidden" id="allowlist-status"></p>
+      </div>
+      <label class="row">
+        <span>Blocked channels</span>
+        <input type="checkbox" id="hideBlockedChannels" />
+      </label>
+      <label class="row">
+        <span>Phrase matches</span>
+        <input type="checkbox" id="hidePhrases" />
+      </label>
+    </section>
+
+    <section class="lists">
+      <label class="field">
+        <span class="field-label">Hide these channels</span>
+        <textarea
+          id="blockedChannels"
+          rows="4"
+          placeholder="One channel name per line&#10;# comments ignored"
+          spellcheck="false"
+        ></textarea>
+      </label>
+      <label class="field">
+        <span class="field-label">Hide by phrase</span>
+        <textarea
+          id="phrases"
+          rows="3"
+          placeholder="Matches title or channel text&#10;one phrase per line"
+          spellcheck="false"
+        ></textarea>
+      </label>
+    </section>
+
+    <footer class="footer">
+      <p>Hides on the page only. Never unsubscribes or calls YouTube APIs.</p>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

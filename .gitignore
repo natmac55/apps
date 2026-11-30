@@ -1,0 +1,7 @@
+node_modules/
+dist/
+web-ext-artifacts/
+.web-ext-credentials.ps1
+.amo-upload-uuid
+.DS_Store
+*.xpi

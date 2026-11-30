@@ -1,0 +1,16 @@
+/* Applied while Drift is scanning / hiding — keep minimal */
+.drift-hidden {
+  display: none !important;
+}
+
+ytd-rich-section-renderer.drift-hidden,
+ytd-reel-shelf-renderer.drift-hidden,
+ytd-shelf-renderer.drift-hidden,
+ytd-item-section-renderer.drift-hidden,
+ytm-reel-shelf-renderer.drift-hidden {
+  display: none !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}

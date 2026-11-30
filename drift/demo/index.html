@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Drift demo feed</title>
+    <style>
+      :root {
+        --bg: #0f1115;
+        --card: #1a1d24;
+        --text: #eceae4;
+        --muted: #9a958c;
+        --accent: #c4a35a;
+        --border: #2c3140;
+        --font: "Segoe UI", "IBM Plex Sans", sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: var(--font);
+        background:
+          radial-gradient(ellipse at top left, #1c2230, transparent 50%),
+          var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+      }
+      header {
+        padding: 28px 24px 12px;
+        max-width: 960px;
+        margin: 0 auto;
+      }
+      h1 {
+        margin: 0;
+        font-size: 28px;
+        letter-spacing: 0.02em;
+      }
+      .sub {
+        color: var(--muted);
+        margin: 6px 0 0;
+      }
+      .toolbar {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 8px 24px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+      button {
+        background: var(--accent);
+        color: #1a1408;
+        border: 0;
+        border-radius: 6px;
+        padding: 8px 14px;
+        font-weight: 650;
+        cursor: pointer;
+      }
+      button.secondary {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+      #live {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      #live strong {
+        color: var(--accent);
+      }
+      .feed {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 24px 48px;
+        display: grid;
+        gap: 14px;
+      }
+      .shelf-title {
+        margin: 18px 0 4px;
+        font-size: 15px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .card {
+        display: grid;
+        grid-template-columns: 160px 1fr;
+        gap: 14px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 12px;
+        align-items: center;
+      }
+      .thumb {
+        height: 90px;
+        border-radius: 6px;
+        background: linear-gradient(135deg, #2a3140, #1a1f2a);
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .meta h3 {
+        margin: 0 0 4px;
+        font-size: 15px;
+      }
+      .channel {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .badge {
+        display: inline-block;
+        margin-top: 6px;
+        font-size: 11px;
+        color: #1a1408;
+        background: var(--accent);
+        padding: 2px 6px;
+        border-radius: 3px;
+      }
+      .badge.ad {
+        background: #c47a6a;
+        color: #1a0e0c;
+      }
+      .drift-hidden {
+        display: none !important;
+      }
+      pre {
+        max-width: 960px;
+        margin: 0 auto 32px;
+        padding: 12px 24px;
+        color: var(--muted);
+        font-size: 12px;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Drift</h1>
+      <p class="sub">
+        Demo YouTube-like feed — run rule logic in-page without loading the extension.
+      </p>
+    </header>
+
+    <div class="toolbar">
+      <button id="run" type="button">Apply Drift rules</button>
+      <button id="reset" class="secondary" type="button">Show all cards</button>
+      <span id="live">Ready.</span>
+    </div>
+
+    <div class="feed" id="feed">
+      <p class="shelf-title" data-shelf="Home">Home</p>
+      <article
+        class="card"
+        data-title="Deep dive: filesystem journaling"
+        data-channel="Tech Kitchen"
+      >
+        <div class="thumb">16:9</div>
+        <div class="meta">
+          <h3>Deep dive: filesystem journaling</h3>
+          <div class="channel">Tech Kitchen</div>
+        </div>
+      </article>
+
+      <article
+        class="card"
+        data-title="Wake up challenge!!!"
+        data-channel="Clickbait Daily"
+        data-short="1"
+      >
+        <div class="thumb">Short</div>
+        <div class="meta">
+          <h3>Wake up challenge!!!</h3>
+          <div class="channel">Clickbait Daily</div>
+          <span class="badge">Shorts</span>
+        </div>
+      </article>
+
+      <article
+        class="card"
+        data-title="New smart blender — limited offer"
+        data-channel="BlendCo"
+        data-promoted="1"
+        data-badge="Sponsored"
+      >
+        <div class="thumb">Ad</div>
+        <div class="meta">
+          <h3>New smart blender — limited offer</h3>
+          <div class="channel">BlendCo</div>
+          <span class="badge ad">Sponsored</span>
+        </div>
+      </article>
+
+      <p class="shelf-title" data-shelf="Mixed for you">Mixed for you</p>
+      <article
+        class="card"
+        data-title="Random mix clip"
+        data-channel="Algo Dump"
+        data-shelf="Mixed for you"
+        data-is-shelf="1"
+      >
+        <div class="thumb">Shelf</div>
+        <div class="meta">
+          <h3>Random mix clip</h3>
+          <div class="channel">Algo Dump</div>
+        </div>
+      </article>
+
+      <p class="shelf-title" data-shelf="Breaking news">Breaking news</p>
+      <article
+        class="card"
+        data-title="City council votes tonight"
+        data-channel="Local Desk"
+        data-shelf="Breaking news"
+        data-is-shelf="1"
+      >
+        <div class="thumb">News</div>
+        <div class="meta">
+          <h3>City council votes tonight</h3>
+          <div class="channel">Local Desk</div>
+        </div>
+      </article>
+
+      <p class="shelf-title" data-shelf="Because you watched Tech Kitchen">
+        Because you watched Tech Kitchen
+      </p>
+      <article
+        class="card"
+        data-title="Related deep dive"
+        data-channel="Algo Dump"
+        data-shelf="Because you watched Tech Kitchen"
+        data-is-shelf="1"
+        data-pathname="/"
+      >
+        <div class="thumb">Home</div>
+        <div class="meta">
+          <h3>Related deep dive</h3>
+          <div class="channel">Algo Dump</div>
+        </div>
+      </article>
+
+      <p class="shelf-title" data-shelf="YouTube Playables">YouTube Playables</p>
+      <article
+        class="card"
+        data-title="Instant games, no downloads"
+        data-channel="YouTube"
+        data-shelf="YouTube Playables"
+        data-is-shelf="1"
+        data-pathname="/"
+      >
+        <div class="thumb">Games</div>
+        <div class="meta">
+          <h3>Instant games, no downloads</h3>
+          <div class="channel">YouTube</div>
+        </div>
+      </article>
+
+      <article
+        class="card"
+        data-title="MTG banned list update"
+        data-channel="Tolarian Community College"
+        data-pathname="/"
+      >
+        <div class="thumb">Home</div>
+        <div class="meta">
+          <h3>MTG banned list update</h3>
+          <div class="channel">Tolarian Community College</div>
+        </div>
+      </article>
+
+      <article
+        class="card"
+        data-title="Arcade night stream"
+        data-channel="Kitten Arcader"
+        data-pathname="/"
+        data-subscribe-cta="1"
+      >
+        <div class="thumb">Home</div>
+        <div class="meta">
+          <h3>Arcade night stream</h3>
+          <div class="channel">Kitten Arcader</div>
+          <span class="badge">Subscribe</span>
+        </div>
+      </article>
+
+      <p class="shelf-title" data-shelf="Subscriptions demo">Subscriptions demo</p>
+      <article
+        class="card"
+        data-title="Interlope upload"
+        data-channel="Not Your Sub"
+        data-pathname="/feed/subscriptions"
+        data-subscribe-cta="1"
+      >
+        <div class="thumb">Subs</div>
+        <div class="meta">
+          <h3>Interlope upload</h3>
+          <div class="channel">Not Your Sub</div>
+          <span class="badge">Subscribe</span>
+        </div>
+      </article>
+
+      <article
+        class="card"
+        data-title="My crypto portfolio update"
+        data-channel="Finance Bro"
+      >
+        <div class="thumb">16:9</div>
+        <div class="meta">
+          <h3>My crypto portfolio update</h3>
+          <div class="channel">Finance Bro</div>
+        </div>
+      </article>
+
+      <article
+        class="card"
+        data-title="Quiet studio session"
+        data-channel="NoiseTube"
+      >
+        <div class="thumb">16:9</div>
+        <div class="meta">
+          <h3>Quiet studio session</h3>
+          <div class="channel">NoiseTube</div>
+        </div>
+      </article>
+    </div>
+
+    <pre id="settings-view"></pre>
+
+    <script type="module">
+      import { matchHideReason, summarizeCounts } from "../content/rules.js";
+
+      const settings = {
+        enabled: true,
+        hideShorts: true,
+        hidePromoted: true,
+        hideClutterShelves: true,
+        hideStrongHomeCleanup: true,
+        hidePlayables: true,
+        hideNonSubs: true,
+        hideHomeNonSubs: true,
+        hideBlockedChannels: true,
+        hidePhrases: true,
+        blockedChannels: "Clickbait Daily\nNoiseTube",
+        phrases: "crypto",
+        subscribedAllowlist: ["Tech Kitchen", "Quiet Studio"],
+      };
+
+      document.getElementById("settings-view").textContent =
+        "Active demo settings:\n" + JSON.stringify(settings, null, 2);
+
+      function cards() {
+        return [...document.querySelectorAll(".card")];
+      }
+
+      function apply() {
+        const results = cards().map((el) => {
+          const info = {
+            title: el.dataset.title || "",
+            channel: el.dataset.channel || "",
+            badgeText: el.dataset.badge || "",
+            isShort: el.dataset.short === "1",
+            isPromoted: el.dataset.promoted === "1",
+            isShelf: el.dataset.isShelf === "1",
+            shelfTitle: el.dataset.shelf || "",
+            pathname: el.dataset.pathname || "/",
+            hasSubscribeCta: el.dataset.subscribeCta === "1",
+            isNonSubInterlope: el.dataset.nonSub === "1",
+          };
+          const reason = matchHideReason(info, settings);
+          el.classList.toggle("drift-hidden", Boolean(reason));
+          el.dataset.reason = reason || "";
+          return { reason };
+        });
+
+        // Also hide shelf title rows when the shelf label itself is clutter/shorts
+        document.querySelectorAll(".shelf-title").forEach((el) => {
+          const reason = matchHideReason(
+            {
+              title: el.dataset.shelf || "",
+              channel: "",
+              isShelf: true,
+              shelfTitle: el.dataset.shelf || "",
+              pathname: "/",
+            },
+            settings
+          );
+          el.classList.toggle("drift-hidden", Boolean(reason));
+        });
+
+        const summary = summarizeCounts(results);
+        document.getElementById("live").innerHTML =
+          `<strong>${summary.hidden}</strong> of <strong>${summary.total}</strong> cards hidden` +
+          (Object.keys(summary.byReason).length
+            ? ` · ${Object.entries(summary.byReason)
+                .map(([k, v]) => `${k}: ${v}`)
+                .join(", ")}`
+            : "");
+      }
+
+      function reset() {
+        cards().forEach((el) => {
+          el.classList.remove("drift-hidden");
+          delete el.dataset.reason;
+        });
+        document.querySelectorAll(".shelf-title").forEach((el) => {
+          el.classList.remove("drift-hidden");
+        });
+        document.getElementById("live").textContent = "All cards visible.";
+      }
+
+      document.getElementById("run").addEventListener("click", apply);
+      document.getElementById("reset").addEventListener("click", reset);
+      apply();
+    </script>
+  </body>
+</html>

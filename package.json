@@ -1,0 +1,11 @@
+{
+  "name": "apps",
+  "private": true,
+  "description": "Sleeve, Yards, Stride, and Sift. Rota and gig alerts come later.",
+  "scripts": {
+    "sleeve": "npm run dev --prefix sleeve",
+    "yards": "npm run dev --prefix yards",
+    "stride": "npm run dev --prefix stride",
+    "test": "npm test --prefix sleeve && npm test --prefix yards && npm test --prefix stride && npm test --prefix sift"
+  }
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Sift demo</title>
+    <link rel="stylesheet" href="popup.css">
+    <style>
+      body { width: auto; max-width: 640px; }
+      article, .unit { margin: 8px 0; padding: 12px; border: 1px solid #d5e0ea; border-radius: 12px; background: white; }
+      button { margin-top: 12px; }
+    </style>
+  </head>
+  <body>
+    <header class="brand">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span><span class="brand-name">Sift</span><span class="brand-sub">Demo feed</span></span>
+    </header>
+    <p class="hint">Sample posts. Hidden ones use the same rules as the extension.</p>
+    <div role="feed">
+      <div class="unit"><article role="article"><span>Sponsored</span><p>Shop the sale.</p></article></div>
+      <div class="unit"><article role="article"><h3>Ada Lovelace</h3><p>Shipped the notes today.</p></article></div>
+      <div class="unit"><article role="article"><h3>Grace Hopper</h3><p>The conference was sponsored by a local shop.</p></article></div>
+      <div class="unit"><h2>People you may know</h2><p>Three profiles.</p></div>
+      <div class="unit"><div><h4><a href="#">Rupert Lowe</a> · <span role="button"><span>Follow</span></span></h4><p>I will not be silenced.</p></div></div>
+      <div class="unit"><h2>Reels</h2><p>A tray of short videos.</p></div>
+      <div class="unit"><article role="article"><h3>A friend</h3><p>Another post about politics tonight.</p></article></div>
+      <div class="unit"><article role="article"><h3>Joe Adams</h3><a href="#">Follow</a><p>Water in England was privatised in 1989.</p></article></div>
+    </div>
+    <p class="count" id="status"></p>
+    <button type="button" id="keyword">Also hide “politics”</button>
+    <script type="module">
+      import { applySettings } from "./src/content.js";
+      const status = document.querySelector("#status");
+      function report() {
+        const hidden = document.querySelectorAll("[data-sift]").length;
+        status.textContent = hidden === 1 ? "1 post hidden." : `${hidden} posts hidden.`;
+      }
+      applySettings();
+      report();
+      document.querySelector("#keyword").addEventListener("click", () => {
+        applySettings({ keywords: ["politics"] });
+        report();
+      });
+      new MutationObserver(report).observe(document.querySelector('[role="feed"]'), { attributes: true, subtree: true, attributeFilter: ["data-sift"] });
+    </script>
+  </body>
+</html>

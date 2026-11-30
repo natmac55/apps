@@ -1,0 +1,37 @@
+{
+  "name": "drift",
+  "version": "1.2.4",
+  "private": true,
+  "description": "Drift — YouTube feed cleanup (Sift family)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/rules.test.js",
+    "demo": "npx --yes serve -l 43147 .",
+    "lint:manifest": "node -e \"JSON.parse(require('fs').readFileSync('manifest.json','utf8')); console.log('manifest ok')\"",
+    "web-ext:build": "web-ext build --overwrite-dest",
+    "web-ext:run": "web-ext run --firefox-profile drift-dev --keep-profile-changes",
+    "lint": "web-ext lint",
+    "sign": "web-ext sign --channel=unlisted"
+  },
+  "webExt": {
+    "sourceDir": ".",
+    "artifactsDir": "dist",
+    "ignoreFiles": [
+      "tests",
+      "demo",
+      "scripts",
+      "package.json",
+      "package-lock.json",
+      "README.md",
+      "dist",
+      "web-ext-artifacts",
+      "node_modules"
+    ]
+  },
+  "devDependencies": {
+    "web-ext": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

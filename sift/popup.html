@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sift</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <header class="brand">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span>
+        <span class="brand-name">Sift</span>
+        <span class="brand-sub">Facebook feed</span>
+      </span>
+    </header>
+    <p class="hint">Posts stay on Facebook. Sift only hides them in this browser.</p>
+    <form>
+      <label class="row"><input type="checkbox" name="sponsored" checked> Sponsored</label>
+      <label class="row"><input type="checkbox" name="suggested" checked> Suggested for you</label>
+      <label class="row"><input type="checkbox" name="reels" checked> Reels</label>
+      <label class="row"><input type="checkbox" name="people" checked> People you may know</label>
+      <label class="row"><input type="checkbox" name="groups" checked> Suggested groups</label>
+      <label class="row"><input type="checkbox" name="strangers" checked> Posts from accounts you don't follow</label>
+      <label class="field">Hide these pages and people
+        <textarea name="accounts" rows="3" placeholder="Name exactly as Facebook shows it, one per line"></textarea>
+      </label>
+      <label class="field">Also hide posts that mention
+        <textarea name="keywords" rows="4" placeholder="One phrase per line"></textarea>
+      </label>
+    </form>
+    <p class="count">Open Facebook to hide posts.</p>
+  </body>
+  <script type="module" src="popup.js"></script>
+</html>

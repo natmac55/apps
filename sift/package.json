@@ -1,0 +1,19 @@
+{
+  "name": "sift",
+  "private": true,
+  "version": "0.1.5",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "lint": "web-ext lint",
+    "build": "web-ext build --overwrite-dest",
+    "sign": "web-ext sign --channel=unlisted"
+  },
+  "webExt": {
+    "artifactsDir": "dist",
+    "ignoreFiles": ["test", "demo.html", "package.json", "package-lock.json", "README.md", "dist", "node_modules"]
+  },
+  "devDependencies": {
+    "web-ext": "^8.0.0"
+  }
+}
